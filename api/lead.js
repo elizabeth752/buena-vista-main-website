@@ -64,6 +64,7 @@ const ALLOWED = new Set([
   'caller_name',
   'phone_number',
   'email_address',
+  'visitor_sid',                       // CTM visit session: credits the lead to its source
   'custom_fields[insurance_provider]',
   'custom_fields[id]',
   'custom_fields[date_of_birth]',
@@ -84,6 +85,23 @@ const ALLOWED = new Set([
 // a form endpoint becomes a place to store other people's payloads.
 const MAX_FIELD_LEN = 512;
 const MAX_BODY_BYTES = 64_000;
+
+// What a CTM visitor session id looks like (the __ctmid cookie is 24 hex
+// characters; the live tracker value is the same shape). Anything else is
+// dropped rather than forwarded.
+const VISITOR_SID_RE = /^[A-Za-z0-9_-]{8,64}$/;
+
+/** The __ctmid cookie from a raw Cookie header, or '' if absent or malformed. */
+export function ctmidFromCookie(cookieHeader) {
+  for (const part of String(cookieHeader || '').split(';')) {
+    const [name, ...rest] = part.trim().split('=');
+    if (name !== '__ctmid') continue;
+    let value = rest.join('=');
+    try { value = decodeURIComponent(value); } catch { /* keep raw */ }
+    if (VISITOR_SID_RE.test(value)) return value;
+  }
+  return '';
+}
 
 /** Turn whatever a human typed into E.164, or null if it cannot be one. */
 export function toE164(raw) {
@@ -193,7 +211,7 @@ export function rateLimited(ip, now = Date.now()) {
  * Returns null if there is no usable phone number — the one field the reactor
  * cannot do without.
  */
-export function buildPayload(fields) {
+export function buildPayload(fields, cookieHeader = '') {
   const out = new URLSearchParams();
 
   const phone = toE164(fields.get('phone_number'));
@@ -204,6 +222,16 @@ export function buildPayload(fields) {
     if (name === 'phone_number') continue;
     const value = (fields.get(name) || '').trim();
     if (value) out.set(name, value.slice(0, MAX_FIELD_LEN));
+  }
+
+  // The visitor session ties the lead to the visit (landing page, source) in
+  // CTM. The form fills it on submit; when it arrives empty (no JavaScript, or
+  // the tracker had not loaded) the cookie CTM set on this domain stands in.
+  const sid = out.get('visitor_sid') || '';
+  if (!VISITOR_SID_RE.test(sid)) {
+    const fromCookie = ctmidFromCookie(cookieHeader);
+    if (fromCookie) out.set('visitor_sid', fromCookie);
+    else out.delete('visitor_sid');
   }
 
   // An unticked checkbox posts nothing at all, which would leave the consent
@@ -272,7 +300,7 @@ export default async function handler(req, res) {
     return redirect(res, '/thank-you/');
   }
 
-  const payload = buildPayload(fields);
+  const payload = buildPayload(fields, req.headers.cookie);
   if (!payload) {
     // ⚠️ NEVER LOG THE ACTUAL NUMBER. This is a contact detail submitted to an
     // addiction-treatment intake form; writing it into Vercel's runtime logs

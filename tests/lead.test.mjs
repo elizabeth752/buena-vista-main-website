@@ -8,7 +8,7 @@
 // submission from the deployed site appear on a lead in CTM.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { toE164, spamReason, rateLimited, buildPayload, redactDigits, isDialableE164, ctmReason } from '../api/lead.js';
+import { toE164, spamReason, rateLimited, buildPayload, redactDigits, isDialableE164, ctmReason, ctmidFromCookie } from '../api/lead.js';
 
 test('toE164 accepts the shapes people actually type', () => {
   assert.equal(toE164('(480) 555-1234'), '+14805551234');
@@ -146,4 +146,30 @@ test('ctmReason keeps the reason and drops the person', () => {
   assert.ok(!/\d{5,}/.test(r));
   assert.equal(ctmReason({ status: 'error' }, f), 'status:error');
   assert.ok(ctmReason({ text: 'x'.repeat(900) }, f).length <= 300);
+});
+
+// ── CTM visitor session (ClickUp 1dfm34y8ap2) ─────────────────────────────
+test('buildPayload forwards the visitor_sid the form filled in', () => {
+  const p = buildPayload(new URLSearchParams({ phone_number: '4805551234', visitor_sid: '6b06f6aaaaaaaaaaaaaa5575' }));
+  assert.equal(p.get('visitor_sid'), '6b06f6aaaaaaaaaaaaaa5575');
+});
+
+test('buildPayload falls back to the __ctmid cookie when visitor_sid is empty', () => {
+  const p = buildPayload(
+    new URLSearchParams({ phone_number: '4805551234', visitor_sid: '' }),
+    '_ga=GA1.1.1; __ctmid=6b06f6bbbbbbbbbbbbbb5575; _fbp=x',
+  );
+  assert.equal(p.get('visitor_sid'), '6b06f6bbbbbbbbbbbbbb5575');
+});
+
+test('buildPayload drops a malformed visitor_sid and sends none without a cookie', () => {
+  const p = buildPayload(new URLSearchParams({ phone_number: '4805551234', visitor_sid: '<script>' }));
+  assert.equal(p.has('visitor_sid'), false);
+});
+
+test('ctmidFromCookie ignores malformed values and missing cookies', () => {
+  assert.equal(ctmidFromCookie(''), '');
+  assert.equal(ctmidFromCookie(undefined), '');
+  assert.equal(ctmidFromCookie('__ctmid=bad value!'), '');
+  assert.equal(ctmidFromCookie('__ctmid=; __ctmid=6b06f6cccccccccccccc5575'), '6b06f6cccccccccccccc5575');
 });

@@ -115,6 +115,10 @@ const isContact = variant === 'contact';
     {/* Filled by the script below. An empty attribution field costs a reporting
          dimension, not the lead, so none of them is required. */}
     <input type="hidden" name="rendered_at" value="" />
+    {/* CTM's visitor session, filled on submit. Without it CTM cannot tie the
+         lead to the visit that produced it and files it as Google Organic.
+         api/lead.js falls back to the __ctmid cookie when this arrives empty. */}
+    <input type="hidden" name="visitor_sid" value="" />
     <input type="hidden" name="paid_attribution[form_id]" value={id} />
     <input type="hidden" name="paid_attribution[gclid]" value="" />
     <input type="hidden" name="paid_attribution[campaign_id]" value="" />
@@ -155,6 +159,22 @@ const isContact = variant === 'contact';
     let digits = value.replace(/\D/g, '');
     if (digits.length === 11 && digits.startsWith('1')) digits = digits.slice(1);
     return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits);
+  }
+
+  /** CTM's visitor session id: the live tracker value first, then the
+      __ctmid cookie it writes (there can be one per host, www and apex). */
+  function ctmVisitorSid(): string {
+    try {
+      const live = (window as any).__ctm?.config?.sid;
+      if (live) return String(live);
+      for (const part of document.cookie.split(';')) {
+        const [name, ...rest] = part.trim().split('=');
+        if (name === '__ctmid' && rest.join('=')) return decodeURIComponent(rest.join('='));
+      }
+    } catch {
+      // ignore — the server reads the cookie as a last resort
+    }
+    return '';
   }
 
   function stash(key: string, value: string | null): string {
@@ -224,6 +244,12 @@ const isContact = variant === 'contact';
         phoneField.focus();
         return;
       }
+
+      // Read at submit time so it reflects the freshest session value. Never
+      // throws, never blocks the submit: an empty field is handled server-side.
+      const sidField = form.querySelector<HTMLInputElement>('input[name="visitor_sid"]');
+      if (sidField) sidField.value = ctmVisitorSid();
+
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (!button) return;
       button.disabled = true;
