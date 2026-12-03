@@ -148,6 +148,11 @@
       "permanent": true
     },
     {
+      "source": "/about/team/breana-ramirez/",
+      "destination": "/about/team/christina-rucker/",
+      "permanent": true
+    },
+    {
       "source": "/addiction-treatment/",
       "destination": "/programs/",
       "permanent": true

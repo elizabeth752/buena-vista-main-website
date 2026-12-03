@@ -4,7 +4,7 @@
    ⚠ E-E-A-T: a byline is an authorship claim. Nobody goes in this list who is
    not actually on staff, and the credentials must match what they hold. If a
    post is medically reviewed, the reviewer must be clinically qualified to
-   review it — Will Heise (MD) and Breana Ramirez (RN) can; the others cannot.
+   review it — Will Heise (MD) and Christina Rucker (RN) can; the others cannot.
 
    ⚠ The old WordPress site carries nine staff bios for DIFFERENT people
    (cindy-sneller, dr-paul-r-valbuena, jose-leon, julie-gable, katie-noetzel,
@@ -54,16 +54,16 @@ export const team: TeamMember[] = [
     focus: ['Group and individual therapy', 'Trauma-informed care', 'Dual diagnosis treatment', 'Discharge planning'],
   },
   {
-    slug: 'breana-ramirez',
-    name: 'Breana Ramirez',
+    slug: 'christina-rucker',
+    name: 'Christina Rucker',
     credentials: 'BSN, RN',
     title: 'Director of Nursing',
-    photo: '/Asset/Our%20Team/Breana-Ramirez-BSN-RN.webp',
+    photo: '/Asset/Our%20Team/Christina-Rucker-BSN-RN.webp',
     clinicalReviewer: true,
     bio: [
-      'Breana runs the nursing team, which is the part of Buena Vista that never closes. Someone from her team is on site every hour of every day, including holidays.',
-      'In practice she owns the experience most people actually remember from detox: the checks through the night, the vital signs, the comfort medication, and noticing early when something is going in the wrong direction.',
-      'She is also the person who decides how a new admission is settled in at three in the morning, which is when a good share of them arrive.',
+      'Christina runs the nursing team, which is the part of Buena Vista that never closes. Someone from the nursing team is on site every hour of every day, including holidays.',
+      'In practice the role owns the experience most people actually remember from detox: the checks through the night, the vital signs, the comfort medication, and noticing early when something is going in the wrong direction.',
+      'Christina also decides how a new admission is settled in at three in the morning, which is when a good share of them arrive.',
     ],
     focus: ['24-hour nursing care', 'Detox monitoring', 'Comfort medication', 'Admissions at any hour'],
   },
