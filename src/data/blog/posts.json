@@ -4968,7 +4968,7 @@
       },
       {
         "t": "h2",
-        "html": "AHCCCS (Arizona Medicaid) at Buena Vista Health &amp; Recovery Centers in Chandler"
+        "html": "AHCCCS (Arizona Medicaid) at Buena Vista Health & Recovery Centers in Chandler"
       },
       {
         "t": "p",
@@ -5945,6 +5945,194 @@
       }
     ],
     "words": 1028,
+    "readMinutes": 5
+  },
+  {
+    "slug": "does-ahcccs-cover-rehab-in-arizona",
+    "title": "Does AHCCCS Cover Rehab in Arizona?",
+    "description": "AHCCCS covers substance use treatment in Arizona when it's medically necessary, including detox, residential care, and outpatient programs. See what's covered, who's eligible, and what's changing in 2027.",
+    "updated": "2026-12-02",
+    "author": "darren-lee",
+    "category": "Paying for Treatment",
+    "links": [
+      [
+        "/insurance/ahcccs-medicaid/",
+        "AHCCCS & Medicaid coverage"
+      ],
+      [
+        "/insurance/verify-your-benefits/",
+        "Verify your insurance benefits"
+      ],
+      [
+        "/about/contact/",
+        "Contact our admissions team"
+      ]
+    ],
+    "blocks": [
+      {
+        "t": "p",
+        "html": "If you need addiction treatment in Arizona and you&rsquo;re covered by AHCCCS, you have real options. The Arizona Health Care Cost Containment System (AHCCCS) covers substance use treatment when it&rsquo;s medically necessary, including <a href=\"/medical-detox/\">medical detox</a>, <a href=\"/residential-treatment/\">residential programs</a>, partial hospitalization, outpatient programs, therapy, and medication."
+      },
+      {
+        "t": "p",
+        "html": "AHCCCS (pronounced &ldquo;access&rdquo;) does cover rehab, but what&rsquo;s actually paid depends on your eligibility, your plan, and the level of care a licensed clinician recommends for you. Coverage isn&rsquo;t automatic or guaranteed before that review happens."
+      },
+      {
+        "t": "p",
+        "html": "Here&rsquo;s what you need to know about AHCCCS and rehab in Arizona."
+      },
+      {
+        "t": "h2",
+        "html": "What Is AHCCCS?"
+      },
+      {
+        "t": "p",
+        "html": "AHCCCS is Arizona&rsquo;s state Medicaid agency, established in 1982, providing free or low-cost health insurance to eligible residents. As part of its behavioral health benefit, <a href=\"/insurance/ahcccs-medicaid/\">AHCCCS members can use their coverage</a> to pay for, or partially pay for, medically necessary substance use and mental health treatment."
+      },
+      {
+        "t": "p",
+        "html": "As of April 2026, close to 1.8 million Arizonans had AHCCCS coverage <a href=\"https://www.azahcccs.gov/AHCCCS/Downloads/AHCCCSDatatoInform.pdf\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">[1]</a>."
+      },
+      {
+        "t": "h2",
+        "html": "What Addiction Treatment Does AHCCCS Cover?"
+      },
+      {
+        "t": "p",
+        "html": "AHCCCS has several plans and covers a range of services for rehab under its <a href=\"https://www.azahcccs.gov/shared/Downloads/MedicalPolicyManual/300/310B.pdf\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">behavioral health policy</a>, including:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "<strong>Medical detox</strong> &mdash; supervised withdrawal from addictive substances in a <a href=\"/medical-detox/\">residential setting</a>.",
+          "<strong>Residential treatment</strong> &mdash; <a href=\"/residential-treatment/\">overnight care at a facility</a> that combines therapy with medication-assisted treatment (MAT) when needed.",
+          "<strong><a href=\"/programs/partial-hospitalization-php/\">Partial hospitalization (PHP)</a></strong> &mdash; day treatment that doesn&rsquo;t require staying overnight.",
+          "<strong><a href=\"/programs/intensive-outpatient-iop/\">Intensive outpatient (IOP)</a></strong> &mdash; fewer weekly contact hours than PHP, for people stepping down from a higher level of care or starting there.",
+          "<strong>Medication</strong> &mdash; MAT for opioid and alcohol use disorder, when clinically appropriate.",
+          "<strong><a href=\"/therapies/\">Therapy and support services</a></strong> &mdash; weekly individual sessions, family therapy, and peer recovery support."
+        ]
+      },
+      {
+        "t": "p",
+        "html": "<a href=\"/for-families/\">Family members can also receive services</a> under AHCCCS. For example, therapy for an individual family member is covered when a medical professional recommends it, or when it supports the goals of the person in treatment."
+      },
+      {
+        "t": "p",
+        "html": "AHCCCS&rsquo;s room-and-board coverage is more limited: it only applies to inpatient hospital stays and a few other facility types. Ask how room and board is handled at the facility where you want care, and confirm it against your specific plan before you commit."
+      },
+      {
+        "t": "h2",
+        "html": "Who Is Eligible for AHCCCS?"
+      },
+      {
+        "t": "p",
+        "html": "To check your eligibility, visit the members page at the <a href=\"https://www.azahcccs.gov/Members/GetCovered/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Arizona Health Care Cost Containment System</a>. In general, adults qualify if they:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Are aged 19 to 64",
+          "Are an Arizona resident",
+          "Do not qualify for Medicare",
+          "Are a United States citizen or a qualified immigrant",
+          "Have a Social Security number, or are applying for one",
+          "If they&rsquo;re the primary caretaker of a child, the child also has insurance coverage",
+          "Fall under the income limit &mdash; a gross monthly income of $1,769 for a household of one, up to $4,288 for a household of five"
+        ]
+      },
+      {
+        "t": "p",
+        "html": "Pregnant women, children, people with disabilities, and people over 65 are eligible for AHCCCS under different plans and requirements."
+      },
+      {
+        "t": "p",
+        "html": "You may also be able to apply for AHCCCS if you:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Have no health insurance, or have insurance that doesn&rsquo;t cover substance use treatment",
+          "Applied for AHCCCS and are waiting on approval",
+          "Used substances while incarcerated or before incarceration"
+        ]
+      },
+      {
+        "t": "h2",
+        "html": "Upcoming Changes in AHCCCS Coverage"
+      },
+      {
+        "t": "p",
+        "html": "New eligibility requirements take effect for AHCCCS on January 1, 2027, estimated to affect up to 417,000 members statewide <a href=\"https://crh.arizona.edu/news/ahcccs-and-community-partners-launch-keepmyahcccscom-help-arizonans-prepare-new-federal\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">[2]</a>. The change mainly affects adults aged 19 to 64."
+      },
+      {
+        "t": "img",
+        "src": "/Asset/Blog/ahcccs-2027-changes-at-a-glance.svg",
+        "alt": "AHCCCS coverage changes starting January 1, 2027: up to 417,000 AHCCCS members are affected statewide, eligible adults must complete 80 hours a month of work or community engagement, and coverage must be renewed every 6 months instead of every 12."
+      },
+      {
+        "t": "ul",
+        "items": [
+          "<strong>Work and community engagement requirements.</strong> Eligible members will need to complete 80 hours a month of approved activity &mdash; employment, training, education, or volunteering &mdash; and earn at least $580 in qualifying income.",
+          "<strong>Renewal every six months</strong>, instead of the current annual cycle.",
+          "<strong>Limits on retroactive coverage</strong> for past behavioral health and other services."
+        ]
+      },
+      {
+        "t": "p",
+        "html": "Anyone with AHCCCS can visit <a href=\"https://www.keepmyahcccs.com/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">KeepMyAHCCCS.com</a> for the latest updates on these changes."
+      },
+      {
+        "t": "h2",
+        "html": "Tips to Use AHCCCS for Substance Use Treatment"
+      },
+      {
+        "t": "p",
+        "html": "If you need treatment and you&rsquo;re covered by AHCCCS, a few steps can streamline the process. None of these guarantee your costs will be approved, but they can make the application faster and less stressful."
+      },
+      {
+        "t": "ol",
+        "items": [
+          "Confirm the facility you want to attend is in-network with AHCCCS. This is usually listed on their website, or you can call their admissions team.",
+          "<a href=\"/insurance/verify-your-benefits/\">Check that your plan covers</a> the specific service you need, such as medical detox. AHCCCS or a plan representative can confirm this.",
+          "Gather your documents: your policy or member ID card, medical referrals, and medical records.",
+          "Review everything for accuracy. If something&rsquo;s missing, contact the facility or your medical provider early &mdash; responses can take time and slow the process down.",
+          "Ask for clarification on anything that&rsquo;s unclear, from either AHCCCS or the facility. It&rsquo;s better to get it explained now than to find out later."
+        ]
+      },
+      {
+        "t": "p",
+        "html": "Insurance is one of the most common reasons people delay or avoid treatment for substance use <a href=\"https://pubmed.ncbi.nlm.nih.gov/27812852/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">[3]</a>. Getting informed about your coverage means you can stay focused on what matters: getting care."
+      },
+      {
+        "t": "h2",
+        "html": "We Accept AHCCCS at Buena Vista Health & Recovery Center, AZ"
+      },
+      {
+        "t": "p",
+        "html": "We&rsquo;re based in Chandler, Arizona, offering medical detox, residential care, and <a href=\"/programs/outpatient-program/\">outpatient programs</a>. <a href=\"/insurance/ahcccs-medicaid/\">We accept AHCCCS</a> for care that includes evidence-based therapies such as cognitive behavioral therapy (CBT) and dialectical behavioral therapy (DBT), with MAT provided when it&rsquo;s clinically appropriate."
+      },
+      {
+        "t": "p",
+        "html": "We offer private residences, your own room and bathroom, and catered meals, so you can move through treatment with dignity. If you&rsquo;re not sure AHCCCS is the right fit, see our guide to <a href=\"/blog/how-to-pay-for-rehab-without-insurance/\">other ways to pay for rehab</a>."
+      },
+      {
+        "t": "p",
+        "html": "Coverage questions shouldn&rsquo;t stand between you and treatment. <a href=\"/about/contact/\">Contact our admissions team today</a> &mdash; we can help confirm your AHCCCS coverage and walk you through next steps."
+      },
+      {
+        "t": "h2",
+        "html": "Sources"
+      },
+      {
+        "t": "ol",
+        "items": [
+          "Arizona Health Care Cost Containment System. 2025. <a href=\"https://www.azahcccs.gov/AHCCCS/Downloads/AHCCCSDatatoInform.pdf\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">AHCCCS Data to Inform Potential Federal Medicaid Changes.</a> azahcccs.gov.",
+          "The University of Arizona. 2026. <a href=\"https://crh.arizona.edu/news/ahcccs-and-community-partners-launch-keepmyahcccscom-help-arizonans-prepare-new-federal\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">AHCCCS and Community Partners Launch KeepMyAHCCCS.com to Help Arizonans Prepare for New Federal Medicaid Work Requirements.</a> crh.arizona.edu.",
+          "Ali, M. et al. 2017. <a href=\"https://pubmed.ncbi.nlm.nih.gov/27812852/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Reasons for Not Seeking Substance Use Disorder Treatment: Variations by Health Insurance Coverage.</a> Journal of Behavioral Health Services &amp; Research."
+        ]
+      }
+    ],
+    "words": 987,
     "readMinutes": 5
   }
 ]

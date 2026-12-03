@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" role="img" aria-labelledby="ahcccs27-title ahcccs27-desc">
+  <title id="ahcccs27-title">AHCCCS coverage: what's changing in 2027</title>
+  <desc id="ahcccs27-desc">Starting January 1, 2027: up to 417,000 Arizona AHCCCS members are affected statewide. Eligible adults must complete 80 hours per month of work or community engagement. Coverage must be renewed every 6 months, down from every 12 months.</desc>
+
+  <rect x="1" y="1" width="718" height="278" rx="14" fill="#FAF7F2" stroke="#EFE7DA" stroke-width="1"/>
+  <rect x="1" y="1" width="718" height="5" rx="2.5" fill="#B9975B"/>
+
+  <text x="40" y="42" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#B9975B">AHCCCS COVERAGE: WHAT&#8217;S CHANGING IN 2027</text>
+  <line x1="40" y1="54" x2="680" y2="54" stroke="#EFE7DA" stroke-width="1"/>
+
+  <!-- Column dividers -->
+  <line x1="260" y1="66" x2="260" y2="230" stroke="#EFE7DA" stroke-width="1" stroke-dasharray="2 4"/>
+  <line x1="460" y1="66" x2="460" y2="230" stroke="#EFE7DA" stroke-width="1" stroke-dasharray="2 4"/>
+
+  <!-- Column 1: members affected -->
+  <text x="150" y="140" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#002B5C" text-anchor="middle">417,000</text>
+  <text x="150" y="172" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#2B2B2B" text-anchor="middle">AHCCCS members</text>
+  <text x="150" y="192" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#2B2B2B" text-anchor="middle">affected statewide</text>
+
+  <!-- Column 2: work requirement -->
+  <text x="360" y="140" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#002B5C" text-anchor="middle">80 hrs/mo</text>
+  <text x="360" y="172" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#2B2B2B" text-anchor="middle">of work or community</text>
+  <text x="360" y="192" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#2B2B2B" text-anchor="middle">engagement required</text>
+
+  <!-- Column 3: renewal cycle (comparison) -->
+  <text x="570" y="140" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#2E7D8A" text-anchor="middle">Every 6 mo</text>
+  <text x="570" y="172" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#2B2B2B" text-anchor="middle">renewal cycle, down</text>
+  <text x="570" y="192" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#2B2B2B" text-anchor="middle">from every 12 months</text>
+
+  <line x1="40" y1="230" x2="680" y2="230" stroke="#EFE7DA" stroke-width="1"/>
+  <text x="40" y="258" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#7A7568" text-anchor="start">Changes take effect January 1, 2027 &#8212; source: University of Arizona / AHCCCS &#8212; see Sources below</text>
+</svg>
