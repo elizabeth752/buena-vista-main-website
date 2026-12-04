@@ -23,7 +23,11 @@ import posts from '../../data/blog/posts.json';
    into the treatment pages.
 
    ⚠ E-E-A-T: the author and reviewer must be real people in src/data/team.ts.
-   Never invent a byline to fill the slot. */
+   Never invent a byline to fill the slot.
+
+   Social: set `ogImage` to a /Asset/Blog/*.png path (1200x630, 1.91:1) when a
+   post has one, so it shows up when the link is shared. Falls back to the
+   site default when a post has no `ogImage`. */
 export function getStaticPaths() {
   return posts.map(p => ({ params: { slug: p.slug }, props: { post: p } }));
 }
@@ -73,7 +77,7 @@ const schema = {
   },
 };
 ---
-<Layout title={`${post.metaTitle ?? post.title} | Buena Vista`} description={post.description} ogType="article">
+<Layout title={`${post.metaTitle ?? post.title} | Buena Vista`} description={post.description} ogType="article" ogImage={post.ogImage}>
   <TopBar />
   <Nav />
   <main id="main" tabindex="-1">
