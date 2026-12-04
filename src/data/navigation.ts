@@ -66,12 +66,12 @@ export const mainNav: NavGroup[] = [
       {
         heading: 'Levels of care',
         links: [
-          { label: 'Medical detox', href: '/medical-detox', built: true },
-          { label: 'Residential treatment', href: '/residential-treatment', built: true },
+          { label: 'Medical detox', href: '/medical-detox/', built: true },
+          { label: 'Residential treatment', href: '/residential-treatment/', built: true },
           { label: 'Partial hospitalization (PHP)', href: '/programs/partial-hospitalization-php/', built: true },
           { label: 'Intensive outpatient (IOP)', href: '/programs/intensive-outpatient-iop/', built: true },
           { label: 'Outpatient treatment', href: '/programs/outpatient-program/', built: true },
-          { label: 'Dual diagnosis', href: '/dual-diagnosis', built: true },
+          { label: 'Dual diagnosis', href: '/dual-diagnosis/', built: true },
           { label: 'Outpatient therapy', href: '/programs/outpatient-therapy/' },
           { label: 'Mental health treatment', href: '/programs/mental-health-treatment/' },
           { label: 'Aftercare', href: '/programs/aftercare/', built: true },
@@ -109,7 +109,7 @@ export const mainNav: NavGroup[] = [
           { label: 'Depression', href: '/what-we-treat/depression/', built: true },
           { label: 'PTSD and trauma', href: '/what-we-treat/ptsd-and-trauma/' },
           { label: 'Bipolar', href: '/what-we-treat/bipolar-disorder/' },
-          { label: 'Dual diagnosis', href: '/dual-diagnosis', built: true },
+          { label: 'Dual diagnosis', href: '/dual-diagnosis/', built: true },
         ],
       },
     ],
@@ -163,13 +163,13 @@ export const mainNav: NavGroup[] = [
   },
   {
     label: 'Insurance',
-    href: '/insurance',
+    href: '/insurance/',
     built: true,
     columns: [
       {
         heading: 'Coverage',
         links: [
-          { label: 'Insurance & payment options', href: '/insurance', built: true },
+          { label: 'Insurance & payment options', href: '/insurance/', built: true },
           { label: 'Verify your benefits', href: '/insurance/verify-your-benefits/', built: true },
           { label: 'AHCCCS & Medicaid', href: '/insurance/ahcccs-medicaid/', built: true },
           { label: 'Banner University Family Care', href: '/insurance/banner-university-family-care/', built: true },

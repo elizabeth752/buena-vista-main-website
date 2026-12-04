@@ -263,3 +263,20 @@ main:focus { outline: none; }
 .bg-navy, .bg-navy-deep, .bg-navy-mid, .bg-teal-dark, .bg-charcoal { --gold-text: #B9975B; --teal-text: #7CC4CF; }
 .text-gold, .text-gold-dark { color: var(--gold-text); }
 .text-teal { color: var(--teal-text); }
+
+/* BELOW-THE-FOLD RENDERING (Core Web Vitals).
+   The hero and the block after it render normally; the browser skips style,
+   layout and paint for every later light-background section until it nears the
+   viewport. On a phone the first style and layout pass was the biggest piece of
+   Total Blocking Time (Lighthouse mobile, ~300 ms before, ~150 ms after).
+   `auto` in contain-intrinsic-size remembers each section's real height once it
+   has rendered. Find-in-page, #anchor links and screen readers still reach
+   skipped content.
+   Left out on purpose: dark or photo-background sections, the reviews carousel,
+   the admissions steps and the final CTA. Skipping those makes automated
+   accessibility checkers report false contrast failures, because they cannot
+   sample the colour behind skipped text. */
+main > :nth-child(n+3):not([style*="background-image"], [class*="bg-navy"], [class*="bg-teal"], [class*="bg-charcoal"], #reviews, #admissions, .fc) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
