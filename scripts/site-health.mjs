@@ -20,6 +20,8 @@
 
    Flags:  --base URL  --out FILE  --cwv  --with-cwv  --engine NAME  --runs N
            --threshold N  --pages /a/,/b/  --desktop-only  --mobile-only
+   Env:    PSI_API_KEY, CHROME_PATH, CHROME_FLAGS (extra Chrome flags for Lighthouse,
+           e.g. CHROME_FLAGS=--no-sandbox when running as root in a container)
    Legacy: --psi (= --with-cwv --engine psi)   --psi-only (= --cwv --engine psi)
 
    Exit code is 1 when any check is FAIL, so it can run in CI or on a schedule. */
@@ -384,7 +386,7 @@ async function lighthouseRun(path, strategy) {
     'npx', '--yes', 'lighthouse@12', `${BASE}${path}`,
     '--output=json', `--output-path=${file}`, '--quiet',
     '--only-categories=performance,accessibility,best-practices,seo',
-    '--chrome-flags=--headless=new --disable-gpu',
+    `--chrome-flags=--headless=new --disable-gpu${process.env.CHROME_FLAGS ? ` ${process.env.CHROME_FLAGS}` : ''}`,
     ...(strategy === 'desktop' ? ['--preset=desktop'] : []),
   ].map(shellQuote).join(' ');
   try {

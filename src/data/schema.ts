@@ -62,7 +62,6 @@ export const organization = {
     'https://www.legitscript.com/websites/?checker_keywords=buenavistarecovery.com',
     'https://www.psychologytoday.com/us/treatment-rehab/buena-vista-health-and-recovery-centers-chandler-az/906339',
     'https://recovery.com/buena-vista-recovery-chandler-arizona/',
-    'https://business.chandlerchamber.com/list/member/buena-vista-health-and-recovery-28591',
   ],
   hasCredential: [
     {
@@ -82,11 +81,7 @@ export const organization = {
   ],
   memberOf: [
     { '@type': 'Organization', name: 'National Association of Addiction Treatment Providers' },
-    {
-      '@type': 'Organization',
-      name: 'Chandler Chamber of Commerce',
-      url: 'https://business.chandlerchamber.com/list/member/buena-vista-health-and-recovery-28591',
-    },
+    { '@type': 'Organization', name: 'Chandler Chamber of Commerce' },
   ],
 };
 
