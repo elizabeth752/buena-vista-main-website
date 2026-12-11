@@ -1,0 +1,55 @@
+{
+  "xanax-treatment": [
+    { "url": "https://www.aafp.org/afp/2000/0401/p2121.html", "by": "Longo, L. and Johnson, B. 2000.", "title": "Addiction: Part I. Benzodiazepines—Side Effects, Abuse Risk and Alternatives.", "after": "American Family Physician." },
+    { "url": "https://www.drugs.com/drug-interactions/methadone-index.html", "by": "Drugs.com.", "title": "Methadone Drug Interactions.", "after": "drugs.com." }
+  ],
+  "can-you-still-travel-with-a-dui": [
+    { "url": "https://pubmed.ncbi.nlm.nih.gov/31282704/", "by": "Fillmore, M. et al. 2020.", "title": "DUI offenders display reduced perception of intoxication and heightened impulsive choice in response to alcohol.", "after": "Experimental and Clinical Psychopharmacology." },
+    { "url": "https://pubmed.ncbi.nlm.nih.gov/16364523/", "by": "Nochajski, T. and Stasiewicz, P. 2006.", "title": "Relapse to driving under the influence (DUI): a review.", "after": "Clinical Psychology Review." }
+  ],
+  "common-opioid-list": [
+    { "url": "https://www.cdc.gov/overdose-prevention/about/understanding-the-opioid-overdose-epidemic.html", "by": "Centers for Disease Control and Prevention.", "title": "Understanding the Opioid Overdose Epidemic.", "after": "cdc.gov." },
+    { "url": "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/opioid-dispensing-rate-maps.html", "by": "Centers for Disease Control and Prevention.", "title": "Opioid Dispensing Rate Maps.", "after": "cdc.gov." },
+    { "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/hydrocodone.pdf", "by": "Drug Enforcement Administration, Diversion Control Division. 2019.", "title": "Hydrocodone.", "after": "deadiversion.usdoj.gov." }
+  ],
+  "what-to-say-to-a-drug-addict-who-relapsed": [
+    { "url": "https://jamanetwork.com/journals/jamapsychiatry/fullarticle/1839290", "by": "JAMA Psychiatry.", "title": "Study on relapse after treatment for alcohol and drug addiction.", "after": "jamanetwork.com." }
+  ],
+  "mixing-stimulants-and-depressants-dangers-consequences-and-treatment": [
+    { "url": "https://www.cdc.gov/media/pressrel/2010/r100603.htm", "by": "Centers for Disease Control and Prevention. 2010.", "title": "Press release on the 2009 Youth Risk Behavior Survey.", "after": "cdc.gov." },
+    { "url": "https://www.addictioncenter.com/drugs/drug-classifications/central-nervous-system-depressants/", "by": "Addiction Center.", "title": "Central Nervous System Depressants.", "after": "addictioncenter.com." },
+    { "url": "https://teens.drugabuse.gov/videos/what-happens-when-drugs-are-combined", "by": "National Institute on Drug Abuse for Teens.", "title": "What Happens When Drugs Are Combined.", "after": "teens.drugabuse.gov." }
+  ],
+  "benefits-of-voluntarily-enrolling-in-addiction-treatment-after-a-dui": [
+    { "url": "https://www.nhtsa.gov/risky-driving/drunk-driving#:~:text=About%2030%25%20of%20all%20traffic,year%20in%20drunk%2Ddriving%20crashes.", "by": "National Highway Traffic Safety Administration.", "title": "Drunk Driving.", "after": "nhtsa.gov." },
+    { "url": "https://www.unodc.org/unodc/en/frontpage/2019/June/world-drug-report-2019_-35-million-people-worldwide-suffer-from-drug-use-disorders-while-only-1-in-7-people-receive-treatment.html?ref=fs1", "by": "United Nations Office on Drugs and Crime. 2019.", "title": "World Drug Report 2019: 35 million people worldwide suffer from drug use disorders while only 1 in 7 people receive treatment.", "after": "unodc.org." }
+  ],
+  "alcohol-poisoning-symptoms-vs-signs-of-being-drunk": [
+    { "url": "https://www.who.int/news-room/fact-sheets/detail/alcohol", "by": "World Health Organization.", "title": "Alcohol (fact sheet).", "after": "who.int." }
+  ],
+  "repairing-the-relationship-with-my-wife-after-drug-alcohol-treatment": [
+    { "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3725219/", "by": "Lander, L., Howsare, J. and Byrne, M. 2013.", "title": "The Impact of Substance Use Disorders on Families and Children: From Theory to Practice.", "after": "Social Work in Public Health." },
+    { "url": "https://www.aa.org/sites/default/files/2021-11/en_bigbook_chapt8.pdf", "by": "Alcoholics Anonymous.", "title": "To Wives (Chapter 8 of the Big Book).", "after": "aa.org." }
+  ],
+  "what-are-the-effects-of-tramadol": [
+    { "url": "https://www.dea.gov/drug-scheduling", "by": "Drug Enforcement Administration.", "title": "Drug Scheduling.", "after": "dea.gov." },
+    { "url": "https://www.rxlist.com/consumer_tramadol/drugs-condition.htm", "by": "RxList.", "title": "Tramadol: Side Effects, Uses, Dosage, Interactions, Warnings.", "after": "rxlist.com." },
+    { "url": "https://www.drugabuse.gov/publications/research-reports/heroin/what-are-long-term-effects-heroin-use", "by": "National Institute on Drug Abuse.", "title": "What are the long-term effects of heroin use?", "after": "nida.nih.gov." },
+    { "url": "https://www.drugs.com/drug-interactions/tramadol.html", "by": "Drugs.com.", "title": "Tramadol Interactions Checker.", "after": "drugs.com." },
+    { "url": "https://www.mayoclinic.org/diseases-conditions/serotonin-syndrome/symptoms-causes/syc-20354758", "by": "Mayo Clinic.", "title": "Serotonin syndrome: Symptoms and causes.", "after": "mayoclinic.org." },
+    { "url": "https://www.deadiversion.usdoj.gov/drug_chem_info/tramadol.pdf", "by": "Drug Enforcement Administration, Diversion Control Division.", "title": "Tramadol.", "after": "deadiversion.usdoj.gov." },
+    { "url": "https://www.doh.wa.gov/Portals/1/Documents/2300/2015/DEATramadol.pdf", "by": "Drug Enforcement Administration. 2014.", "title": "Placement of tramadol into Schedule IV of the Controlled Substances Act.", "after": "Copy hosted by the Washington State Department of Health." }
+  ],
+  "fentanyl-effects": [
+    { "url": "https://www.drugabuse.gov/publications/drugfacts/fentanyl#ref", "by": "National Institute on Drug Abuse.", "title": "Fentanyl DrugFacts.", "after": "nida.nih.gov." }
+  ],
+  "what-is-hydrocodone": [
+    { "url": "https://medlineplus.gov/druginfo/meds/a614045.html", "by": "MedlinePlus, U.S. National Library of Medicine.", "title": "Hydrocodone.", "after": "medlineplus.gov." },
+    { "url": "https://time.com/4851507/snorting-chocolate-powder-drugs/", "by": "Time. 2017.", "title": "Article on the risks of snorting powders, with Dr. Richard Lebowitz of NYU.", "after": "time.com." },
+    { "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4900771/", "by": "Case report.", "title": "Hydrocodone snorting leading to hypersensitivity pneumonitis.", "after": "PubMed Central." },
+    { "url": "https://pubmed.ncbi.nlm.nih.gov/22965281/", "by": "Alexander, D. et al. 2012.", "title": "Intranasal hydrocodone-acetaminophen abuse induced necrosis of the nasal cavity and pharynx.", "after": "The Laryngoscope." }
+  ],
+  "meth-face": [
+    { "url": "https://www.drugabuse.gov/publications/drugfacts/understanding-drug-use-addiction", "by": "National Institute on Drug Abuse.", "title": "Understanding Drug Use and Addiction DrugFacts.", "after": "nida.nih.gov." }
+  ]
+}

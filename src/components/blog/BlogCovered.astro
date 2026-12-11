@@ -1,0 +1,54 @@
+---
+/* "Are you covered?" (Recovery Reach format, mid-post). One insurance
+   message on every site: "We Accept Most Major Insurance Companies" plus the
+   logos. Same plans and artwork as VerifySection.astro, shown as plain images
+   (no links, no network wording). */
+const insurers = [
+  { name: 'Banner University Family Care', logo: '/Asset/Insurances/Banner-University-Family-Care.webp', tall: true },
+  { name: 'Aetna', logo: '/Asset/Insurances/Aetna.svg' },
+  { name: 'Blue Cross Blue Shield', logo: '/Asset/Insurances/BCBS.svg' },
+  { name: 'Molina Healthcare', logo: '/Asset/Insurances/Molina.webp' },
+  { name: 'Cigna', logo: '/Asset/Insurances/Cigna.svg' },
+  { name: 'AHCCCS', logo: '/Asset/Insurances/AHCCCS.webp' },
+  { name: 'Humana', logo: '/Asset/Insurances/Humana.svg' },
+  { name: 'Health Choice Arizona', logo: '/Asset/Insurances/Health-Choice-Arizona.svg', tall: true },
+  { name: 'Anthem', logo: '/Asset/Insurances/Anthem.svg' },
+  { name: 'AHCCCS AIHP', logo: '/Asset/Insurances/AHCCCS-AIHP.svg' },
+  { name: 'Magellan Health', logo: '/Asset/Insurances/Magellan.svg' },
+  { name: 'Optum', logo: '/Asset/Insurances/Optum.svg' },
+];
+---
+<aside class="bcv not-prose" aria-labelledby="bcv-title">
+  <div class="bcv-copy">
+    <p id="bcv-title" class="bcv-title">Are you covered?</p>
+    <p class="bcv-msg">We Accept Most Major Insurance Companies</p>
+    <p class="bcv-lede">Admissions checks your benefits for free while you are on the phone, so you know any cost before you commit to anything.</p>
+  </div>
+  <ul class="bcv-logos">
+    {insurers.map((i) => (
+      <li><img src={i.logo} alt={i.name} class={i.tall ? 'is-tall' : ''} loading="lazy" decoding="async" /></li>
+    ))}
+  </ul>
+  <div class="bcv-ctas">
+    <a href="/insurance/verify-your-benefits/" class="bcv-btn">Check my coverage</a>
+    <a href="tel:8883625576" class="bcv-btn is-ghost"><span class="tel-number">Call (888) 362-5576</span></a>
+  </div>
+</aside>
+<style>
+  .bcv { margin: 2.75rem 0; background: var(--color-sage-tint); border: 1px solid #DDE7E2; border-radius: 16px; padding: clamp(22px, 3.2vw, 32px); display: flex; flex-direction: column; gap: 18px; }
+  .bcv-copy { display: flex; flex-direction: column; gap: 6px; }
+  .bcv-title { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 28px); line-height: 1.2; color: var(--color-navy); }
+  .bcv-msg { margin: 0; font-family: var(--font-body); font-size: 18px; font-weight: 700; color: var(--teal-text); }
+  .bcv-lede { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--color-charcoal); }
+  .bcv-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 560px) { .bcv-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .bcv-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .bcv-logos li { margin: 0 !important; display: flex; align-items: center; justify-content: center; height: 72px; background: #fff; border-radius: 10px; border: 1px solid var(--color-cream-soft); padding: 10px 14px; }
+  .bcv-logos img { max-height: 32px; max-width: 100%; width: auto; object-fit: contain; }
+  .bcv-logos img.is-tall { max-height: 46px; }
+  .bcv-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .bcv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 8px; background: var(--color-teal); color: #fff !important; font-family: var(--font-body); font-size: 16px; font-weight: 700; text-decoration: none !important; }
+  .bcv-btn:hover { background: var(--color-teal-dark); }
+  .bcv-btn.is-ghost { background: transparent; color: var(--color-navy) !important; border: 2px solid var(--color-navy); }
+  .bcv-btn.is-ghost:hover { background: var(--color-navy); color: #fff !important; }
+</style>

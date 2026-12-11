@@ -1,0 +1,46 @@
+---
+/* One block of a migrated post (posts.json). The copy renders exactly as
+   migrated; only the citations were turned into numbered superscripts
+   (src/lib/blogFormat.mjs). */
+interface Props { b: any; id?: string }
+const { b, id } = Astro.props;
+---
+{b.t === 'h2' ? <h2 id={id} set:html={b.html} />
+: b.t === 'h3' ? <h3 set:html={b.html} />
+: b.t === 'p' ? <p set:html={b.html} />
+: b.t === 'ul' ? <ul>{b.items.map((i: string) => <li set:html={i} />)}</ul>
+: b.t === 'ol' ? <ol>{b.items.map((i: string) => <li set:html={i} />)}</ol>
+: b.t === 'img' ? (
+  <figure class="not-prose my-10">
+    <img src={b.src} alt={b.alt} loading="lazy" decoding="async" class="rounded-xl w-full" />
+    {b.caption && <figcaption class="font-body text-muted text-[14px] leading-[22px] mt-3 text-center" set:html={b.caption} />}
+  </figure>
+)
+: b.t === 'embed' ? (
+  /* Podcast episode. referrerpolicy is not decoration: without it the embed
+     hands Spotify the full article URL, and on this site a URL is a
+     diagnosis. Loads only after consent or a click. */
+  <figure class="not-prose my-10">
+    <div class="relative">
+      <iframe
+        data-consent-src={b.src}
+        title={b.title}
+        width="100%"
+        height="232"
+        frameborder="0"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        class="block rounded-xl w-full h-[232px]"
+        tabindex="-1"
+        aria-hidden="true"
+      ></iframe>
+      <div class="consent-ph absolute inset-0 rounded-xl" data-consent-placeholder>
+        <p class="font-body text-charcoal">This player is from a third party and may set cookies.</p>
+        <button type="button" data-consent-load>Load the player</button>
+      </div>
+    </div>
+    {b.caption && <figcaption class="font-body text-muted text-[15px] leading-[24px] mt-3" set:html={b.caption} />}
+  </figure>
+)
+: null}

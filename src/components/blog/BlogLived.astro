@@ -1,0 +1,37 @@
+---
+/* Lived-experience quote (Recovery Reach format). Every quote is an exact,
+   unedited passage from the Google reviews already published on the homepage
+   (Testimonials.astro, published with written consent). Never write or
+   reword a quote. The post's topic picks the passage. */
+interface Props { slug: string }
+const { slug } = Astro.props;
+const Q = {
+  sean: { name: 'Sean B.', text: 'From detox to out patient the staff go above and beyond to get their patients needs met!' },
+  travis: { name: 'Travis S.', text: 'Katy went above and beyond in helping me navigate my court case and making pre-trial calls, ensuring I felt supported and informed every step of the way.' },
+  jennifer: { name: 'Jennifer M.', text: 'Comfortable, good groups, great staff. If I need to return I know they are there.' },
+  lisa: { name: 'Lisa T.', text: "I'm continuing with their after care IOP classes with Millie virtually which is perfect for me…" },
+  sonia: { name: 'Sonia F.', text: 'Not only were the staff there absolutely phenomenal and amazingly informed, but most really enjoyed what they were doing.' },
+  tommy: { name: 'Tommy C.', text: 'I learned so much about myself and got some great tools and the help I need.' },
+};
+const pick =
+  /court|dui/.test(slug) ? Q.travis
+  : /relapse/.test(slug) ? Q.jennifer
+  : /dry-drunk|relationship|mocktail/.test(slug) ? Q.lisa
+  : /inpatient|packing|group-therapy|pay-for-rehab|ahcccs|redemption/.test(slug) ? Q.sonia
+  : /detox|withdraw|meth|opioid|fentanyl|hydrocodone|tramadol|xanax|suboxone|stimulants|poisoning|cleanse|drugs|alcoholism/.test(slug) ? Q.sean
+  : Q.tommy;
+---
+<figure class="blv not-prose">
+  <svg class="blv-mark" width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15.6C0 6.9 4.6 1.7 13.2 0l1.6 3.5C9.7 5 7.4 8 7.2 12H14v14H0Zm19 0V15.6C19 6.9 23.6 1.7 32.2 0l1.6 3.5C28.7 5 26.4 8 26.2 12H33v14H19Z" fill="currentColor" /></svg>
+  <blockquote><p>{pick.text}</p></blockquote>
+  <figcaption><strong>{pick.name}</strong><span>Former client · Google review</span></figcaption>
+</figure>
+<style>
+  .blv { margin: 2.75rem 0; padding: 26px 28px; background: var(--color-sand); border-radius: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .blv-mark { color: var(--color-gold-dark); }
+  .blv blockquote { margin: 0; }
+  .blv blockquote p { margin: 0; font-family: var(--font-display); font-size: clamp(21px, 2.2vw, 25px); line-height: 1.4; color: var(--color-navy); }
+  .blv figcaption { display: flex; flex-direction: column; font-family: var(--font-body); line-height: 1.35; }
+  .blv figcaption strong { font-size: 16px; color: var(--color-charcoal); }
+  .blv figcaption span { font-size: 14px; color: #5E5A52; }
+</style>

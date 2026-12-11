@@ -1,0 +1,87 @@
+---
+/* "Listen to this article" (Recovery Reach format). There is no recorded
+   audio, so the browser's own speech engine reads the article aloud: no
+   third-party service, nothing sent anywhere. It reads the headings,
+   paragraphs and list items in .prose-bv and skips the inserted blocks
+   (.not-prose) and the citation numbers. Hidden when the browser has no
+   speech support. */
+interface Props { minutes: number }
+const { minutes } = Astro.props;
+---
+<div class="bl" hidden data-bl>
+  <button type="button" class="bl-play" aria-label="Listen to this article" data-bl-play>
+    <svg class="bl-i-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
+    <svg class="bl-i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" /></svg>
+  </button>
+  <div class="bl-copy">
+    <strong>Listen to this article</strong>
+    <span><span data-bl-state>{minutes} min listen</span> · read aloud by your browser</span>
+  </div>
+  <div class="bl-bar" aria-hidden="true"><span data-bl-progress></span></div>
+  <button type="button" class="bl-speed" data-bl-speed aria-label="Playback speed 1x">1x</button>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-bl]');
+  const synth = window.speechSynthesis;
+  if (box && synth && 'SpeechSynthesisUtterance' in window) {
+    box.hidden = false;
+    const playBtn = box.querySelector<HTMLButtonElement>('[data-bl-play]')!;
+    const speedBtn = box.querySelector<HTMLButtonElement>('[data-bl-speed]')!;
+    const state = box.querySelector<HTMLElement>('[data-bl-state]')!;
+    const bar = box.querySelector<HTMLElement>('[data-bl-progress]')!;
+    const initial = state.textContent;
+    const speeds = [1, 1.25, 1.5, 0.75];
+    let rate = 1, idx = 0, playing = false, started = false;
+    const chunks: string[] = [];
+    document.querySelectorAll<HTMLElement>('.prose-bv h2, .prose-bv h3, .prose-bv p, .prose-bv li').forEach((el) => {
+      if (el.closest('.not-prose')) return;
+      const c = el.cloneNode(true) as HTMLElement;
+      c.querySelectorAll('.bv-cite').forEach((s) => s.remove());
+      const t = (c.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!t) return;
+      // Chrome stops long utterances, so long paragraphs go sentence by sentence.
+      if (t.length < 220) chunks.push(t);
+      else chunks.push(...(t.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) ?? [t]).map((s) => s.trim()).filter(Boolean));
+    });
+    const voice = () => synth.getVoices().find((v) => /en-US/i.test(v.lang) && /natural|google|samantha|aria|jenny/i.test(v.name)) ?? synth.getVoices().find((v) => /^en/i.test(v.lang));
+    const speak = () => {
+      if (idx >= chunks.length) { stop(true); return; }
+      const u = new SpeechSynthesisUtterance(chunks[idx]);
+      const v = voice(); if (v) u.voice = v;
+      u.rate = rate; u.lang = 'en-US';
+      u.onend = () => { if (!playing) return; idx++; bar.style.width = `${(idx / chunks.length) * 100}%`; speak(); };
+      synth.speak(u);
+    };
+    const set = (on: boolean) => { playing = on; box.classList.toggle('is-playing', on); playBtn.setAttribute('aria-label', on ? 'Pause' : 'Listen to this article'); state.textContent = on ? 'Playing' : started ? 'Paused' : initial; };
+    const stop = (done = false) => { synth.cancel(); set(false); if (done) { idx = 0; started = false; bar.style.width = '0'; state.textContent = initial; } };
+    playBtn.addEventListener('click', () => {
+      if (playing) { playing = false; synth.cancel(); set(false); return; }
+      started = true; set(true); synth.cancel(); speak();
+    });
+    speedBtn.addEventListener('click', () => {
+      rate = speeds[(speeds.indexOf(rate) + 1) % speeds.length];
+      speedBtn.textContent = `${rate}x`;
+      speedBtn.setAttribute('aria-label', `Playback speed ${rate}x`);
+      if (playing) { synth.cancel(); playing = true; speak(); }
+    });
+    window.addEventListener('pagehide', () => synth.cancel());
+  }
+</script>
+
+<style>
+  .bl { display: flex; align-items: center; gap: 14px; background: var(--color-cream); border: 1px solid var(--color-cream-soft); border-radius: 999px; padding: 8px 14px 8px 8px; margin: 0 0 24px; position: relative; overflow: hidden; }
+  .bl[hidden] { display: none; }
+  .bl-play { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--color-navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
+  .bl-play:hover { background: var(--color-navy-deep); }
+  .bl-play:focus-visible, .bl-speed:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+  .bl-i-pause { display: none; }
+  .bl.is-playing .bl-i-play { display: none; }
+  .bl.is-playing .bl-i-pause { display: block; }
+  .bl-copy { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; font-family: var(--font-body); }
+  .bl-copy strong { font-size: 16px; color: var(--color-navy); }
+  .bl-copy > span { font-size: 14px; color: var(--color-muted); }
+  .bl-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; }
+  .bl-bar span { display: block; height: 100%; width: 0; background: var(--color-gold); transition: width .3s ease; }
+  .bl-speed { margin-left: auto; min-width: 48px; min-height: 36px; border: 1.5px solid var(--color-gold); background: #fff; border-radius: 999px; padding: 4px 12px; font-family: var(--font-body); font-size: 14px; font-weight: 700; color: var(--color-navy); cursor: pointer; flex: none; }
+</style>

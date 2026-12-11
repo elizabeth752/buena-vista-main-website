@@ -2,48 +2,101 @@
 import Layout from '../../layouts/Layout.astro';
 import TopBar from '../../components/TopBar.astro';
 import Nav from '../../components/Nav.astro';
-import ArticleMeta from '../../components/blog/ArticleMeta.astro';
-import ArticleToc from '../../components/blog/ArticleToc.astro';
+import BlogBlock from '../../components/blog/BlogBlock.astro';
+import BlogQuiz from '../../components/blog/BlogQuiz.astro';
+import BlogPrograms from '../../components/blog/BlogPrograms.astro';
+import BlogCovered from '../../components/blog/BlogCovered.astro';
+import BlogListen from '../../components/blog/BlogListen.astro';
+import BlogLived from '../../components/blog/BlogLived.astro';
 import ShareBar from '../../components/blog/ShareBar.astro';
 import RelatedPosts from '../../components/blog/RelatedPosts.astro';
-import VerifySection from '../../components/VerifySection.astro';
 import FinalCTA from '../../components/FinalCTA.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { bySlug } from '../../data/team';
 import posts from '../../data/blog/posts.json';
+import extraSources from '../../data/blog/sources.json';
+import takeawaysBySlug from '../../data/blog/takeaways.json';
+import faqBySlug from '../../data/blog/faqs.json';
+import { prepare, citeMarks, slugify } from '../../lib/blogFormat.mjs';
+import '../../styles/bv-blog.css';
 
-/* Article template for the migrated blog.
+/* Article template: the Recovery Reach blog format
+   (https://recoveryreach.com/behavioral-health-blog-writing), the same layout
+   as the other elev8 builds, in Buena Vista's own brand.
 
-   ⚠ These posts came across from the WordPress site because they earn real
-   search traffic. The prose is the original author's; it has NOT been rewritten
-   or fact-checked against the call data, so it does not yet follow the site's
-   copy rules and may contain claims nobody here has verified. Treat a rewrite
-   as its own pass. What is new is the structure around it: a real byline, a
-   named clinical reviewer, an updated date, headings that anchor, and links
-   into the treatment pages.
+   Order on the page: hero (title, author + clinical reviewer bylines, dates)
+   → sticky contents on the left with the section being read marked, plus a
+   Talk to admissions box (on phones the contents are an accordion at the top
+   of the article) → Listen to this article → Key Takeaways → intro →
+   sections, with the next-step quiz after the first, a lived-experience quote
+   and the programs row after the second and "Are you covered?" after the
+   third → Talk to someone CTA with a "Getting ready" checklist → FAQ →
+   numbered sources → share → disclaimer → related articles.
 
-   ⚠ E-E-A-T: the author and reviewer must be real people in src/data/team.ts.
-   Never invent a byline to fill the slot.
+   Not used, because they need material the client hasn't supplied and must
+   never be invented: expert quotes from staff, expert and recovery-story
+   videos, and data charts.
 
-   Social: set `ogImage` to a /Asset/Blog/*.png path (1200x630, 1.91:1) when a
-   post has one, so it shows up when the link is shared. Falls back to the
-   site default when a post has no `ogImage`. */
+   ⚠ The body copy is the original author's, migrated from WordPress. It is
+   rendered unchanged. The only change inside it is the citations: links to a
+   source become numbered superscripts that jump to the Sources list
+   (src/lib/blogFormat.mjs). Key Takeaways (src/data/blog/takeaways.json) and
+   the FAQ and checklist (src/data/blog/faqs.json) are written only from each
+   post's own text. Lived-experience quotes are exact passages from the
+   published Google reviews (BlogLived.astro).
+
+   ⚠ E-E-A-T: author and reviewer are real people in src/data/team.ts. The
+   clinical reviewer is Dr Will Heise, Chief Medical Officer. On his own posts
+   the byline reads "Written and medically reviewed by". Never invent a
+   reviewer to fill the slot.
+
+   Social: og:image is the logo card for every page (Layout.astro). */
 export function getStaticPaths() {
   return posts.map(p => ({ params: { slug: p.slug }, props: { post: p } }));
 }
 
 const { post } = Astro.props;
 const person = bySlug[post.author];
-const reviewer = person?.clinicalReviewer ? person : bySlug['will-heise'];
+const reviewer = bySlug['will-heise'];
+const sameAsAuthor = person.slug === reviewer.slug;
 
-const slugify = (s: string) =>
-  s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+const { blocks, sources } = prepare(post, extraSources);
+const extra = (faqBySlug as Record<string, { faqs: { q: string; a: string }[]; ready: string[] }>)[post.slug] ?? { faqs: [], ready: [] };
+const takeaways: string[] = ((takeawaysBySlug as Record<string, string[]>)[post.slug] ?? []).map((t) => citeMarks(t, sources.length));
 
-// H2s carry ids so the table of contents can anchor to them.
-const headings = post.blocks
-  .filter((b: any) => b.t === 'h2')
-  .map((b: any) => ({ id: slugify(b.html), text: b.html }));
+// H2s carry unique ids so the contents can anchor to them.
+const toc: { id: string; text: string }[] = [];
+const ids = blocks.map((b: any) => {
+  if (b.t !== 'h2') return undefined;
+  let id = slugify(b.html) || `section-${toc.length + 1}`;
+  if (toc.some((t) => t.id === id)) id += `-${toc.length + 1}`;
+  toc.push({ id, text: b.html.replace(/<[^>]+>/g, '') });
+  return id;
+});
+const tocAll = [...toc, ...(extra.faqs.length ? [{ id: 'faq', text: 'Frequently asked questions' }] : []), ...(sources.length ? [{ id: 'sources', text: 'Sources' }] : [])];
 
+// Intro + one chunk per H2, so the format's blocks can sit between sections.
+const firstH2 = blocks.findIndex((b: any) => b.t === 'h2');
+const introEnd = firstH2 < 0 ? blocks.length : firstH2;
+const intro = blocks.slice(0, introEnd).map((b: any, i: number) => ({ b, id: ids[i] }));
+const sections: { b: any; id?: string }[][] = [];
+blocks.slice(introEnd).forEach((b: any, j: number) => {
+  if (b.t === 'h2') sections.push([]);
+  sections[sections.length - 1].push({ b, id: ids[introEnd + j] });
+});
+const n = sections.length;
+// Block k (0 quiz, 1 programs, 2 covered) goes after section pos(k).
+const pos = (k: number) => (n >= 4 ? k + 1 : Math.max(1, Math.ceil(((k + 1) * n) / 4)));
+const after = (i: number) => [0, 1, 2].filter((k) => pos(k) === i);
+
+// The level of care that fits the post goes first in the programs row.
+const s = post.slug;
+const firstProgram = /detox|withdraw|fentanyl|opioid|hydrocodone|tramadol|xanax|suboxone|meth|poisoning|stimulants/.test(s) ? 'detox'
+  : /relapse|dry-drunk|relationship|mocktail|redemption/.test(s) ? 'aftercare'
+  : 'residential';
+
+const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const name = (p: any) => `${p.name}${p.credentials ? ', ' + p.credentials : ''}`;
 const url = `https://buenavistarecovery.com/blog/${post.slug}/`;
 
 const schema = {
@@ -53,19 +106,11 @@ const schema = {
   description: post.description,
   url,
   dateModified: post.updated,
+  lastReviewed: post.updated,
   inLanguage: 'en-US',
-  author: {
-    '@type': 'Person',
-    name: `${person.name}${person.credentials ? ', ' + person.credentials : ''}`,
-    jobTitle: person.title,
-    url: `https://buenavistarecovery.com/about/team/${person.slug}/`,
-  },
-  reviewedBy: {
-    '@type': 'Person',
-    name: `${reviewer.name}, ${reviewer.credentials}`,
-    jobTitle: reviewer.title,
-    url: `https://buenavistarecovery.com/about/team/${reviewer.slug}/`,
-  },
+  author: { '@type': 'Person', name: name(person), jobTitle: person.title, url: `https://buenavistarecovery.com/about/team/${person.slug}/` },
+  reviewedBy: { '@type': 'Person', name: name(reviewer), jobTitle: reviewer.title, url: `https://buenavistarecovery.com/about/team/${reviewer.slug}/` },
+  ...(sources.length ? { citation: sources.map((x: any) => x.url).filter(Boolean) } : {}),
   publisher: {
     '@type': 'MedicalOrganization',
     name: 'Buena Vista Health & Recovery Centers',
@@ -76,14 +121,26 @@ const schema = {
     },
   },
 };
+const faqSchema = extra.faqs.length ? {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: extra.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+} : null;
+const crumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://buenavistarecovery.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://buenavistarecovery.com/blog/' },
+    { '@type': 'ListItem', position: 3, name: post.title, item: url },
+  ],
+};
 ---
 <Layout title={`${post.metaTitle ?? post.title} | Buena Vista`} description={post.description} ogType="article" ogImage={post.ogImage}>
   <TopBar />
   <Nav />
   <main id="main" tabindex="-1">
 
-  <article>
-    <header class="bg-cream pt-[50px] pb-[40px]">
+  <article class="bvp">
+    <header class="bvp-hero">
       <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" class="mb-6">
           <ol class="flex flex-wrap items-center gap-2 font-body text-[14px] text-muted">
@@ -94,99 +151,129 @@ const schema = {
             <li class="text-charcoal">{post.category}</li>
           </ol>
         </nav>
-
-        <div class="max-w-4xl">
-          <p class="text-gold font-body text-xs font-bold tracking-[0.18em] uppercase mb-5 flex items-center gap-2">
-            <span class="w-6 h-px bg-gold inline-block"></span>
-            {post.category}
+        <div class="bvp-hero-card">
+          <h1 class="font-display text-navy">{post.title}</h1>
+          {post.description && <p class="bvp-desc">{post.description}</p>}
+          <div class="bvp-bylines">
+            <a href={`/about/team/${person.slug}/`} class="bvp-by">
+              <img src={person.photo} alt="" width="52" height="52" loading="eager" decoding="async" />
+              <span><small>{sameAsAuthor ? 'Written and medically reviewed by' : 'Written by'}</small><strong>{name(person)}</strong><em>{person.title}</em></span>
+            </a>
+            {!sameAsAuthor && (
+              <a href={`/about/team/${reviewer.slug}/`} class="bvp-by">
+                <img src={reviewer.photo} alt="" width="52" height="52" loading="eager" decoding="async" />
+                <span><small>Clinically reviewed by</small><strong>{name(reviewer)}</strong><em>{reviewer.title}</em></span>
+              </a>
+            )}
+          </div>
+          <p class="bvp-meta">
+            <span>Updated <time datetime={post.updated}>{fmt(post.updated)}</time></span>
+            <span class="bvp-sep" aria-hidden="true">·</span>
+            <span>Reviewed {fmt(post.updated)}</span>
+            <span class="bvp-sep" aria-hidden="true">·</span>
+            <span>{post.readMinutes} min read</span>
+            <span class="bvp-sep" aria-hidden="true">·</span>
+            <span>{post.category}</span>
           </p>
-          <h1 class="font-display text-navy mb-6">{post.title}</h1>
-          {post.description && (
-            <p class="font-body text-charcoal text-[19px] leading-[31px] max-w-3xl">{post.description}</p>
-          )}
         </div>
       </div>
     </header>
 
-    <div class="bg-white pb-[60px]">
-      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div class="max-w-4xl">
-          <ArticleMeta author={post.author} updated={post.updated} readMinutes={post.readMinutes} category={post.category} />
-        </div>
+    <div class="bvp-main">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 bvp-grid">
+        <aside class="bvp-side">
+          {tocAll.length > 1 && (
+            <nav class="bvp-toc" aria-label="Table of contents" data-toc>
+              <p class="bvp-box-title">In this article</p>
+              <ol>{tocAll.map((t) => <li><a href={`#${t.id}`} set:html={t.text} /></li>)}</ol>
+            </nav>
+          )}
+          <div class="bvp-talk">
+            <p class="bvp-talk-title">Talk to admissions</p>
+            <p>Answered at any hour, including holidays. Confidential, and nothing is decided on the first call.</p>
+            <a href="tel:8883625576" class="bvp-talk-btn"><span class="tel-number">Call (888) 362-5576</span></a>
+            <a href="/insurance/verify-your-benefits/" class="bvp-talk-link">Check my coverage &rarr;</a>
+          </div>
+        </aside>
 
-        <div class="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-12 lg:gap-16 mt-10">
-          <div class="prose-bv max-w-3xl">
-            {post.blocks.map((b: any) => (
-              b.t === 'h2' ? <h2 id={slugify(b.html)} set:html={b.html} />
-              : b.t === 'h3' ? <h3 set:html={b.html} />
-              : b.t === 'p'  ? <p set:html={b.html} />
-              : b.t === 'ul' ? <ul>{b.items.map((i: string) => <li set:html={i} />)}</ul>
-              : b.t === 'img' ? (
-                <figure class="not-prose my-10">
-                  <img src={b.src} alt={b.alt} loading="lazy" decoding="async" class="rounded-xl w-full" />
-                  {b.caption && <figcaption class="font-body text-muted text-[14px] leading-[22px] mt-3 text-center" set:html={b.caption} />}
-                </figure>
-              )
-              : b.t === 'embed' ? (
-                /* Podcast episode. referrerpolicy is not decoration: without it
-                   the embed hands Spotify the full article URL, and on this site
-                   a URL is a diagnosis. Lazy so it never blocks the article. */
-                <figure class="not-prose my-10">
-                  <div class="relative">
-                  <iframe
-                    data-consent-src={b.src}
-                    title={b.title}
-                    width="100%"
-                    height="232"
-                    frameborder="0"
-                    loading="lazy"
-                    referrerpolicy="no-referrer"
-                    allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    class="block rounded-xl w-full h-[232px]"
-                    tabindex="-1"
-                    aria-hidden="true"
-                  ></iframe>
-                  <div class="consent-ph absolute inset-0 rounded-xl" data-consent-placeholder>
-                    <p class="font-body text-charcoal">This player is from a third party and may set cookies.</p>
-                    <button type="button" data-consent-load>Load the player</button>
-                  </div>
-                  </div>
-                  {b.caption && <figcaption class="font-body text-muted text-[15px] leading-[24px] mt-3" set:html={b.caption} />}
-                </figure>
-              )
-              : <ol>{b.items.map((i: string) => <li set:html={i} />)}</ol>
-            ))}
+        <div class="bvp-article">
+          {tocAll.length > 1 && (
+            <details class="bvp-toc-m">
+              <summary>In this article</summary>
+              <ol>{tocAll.map((t) => <li><a href={`#${t.id}`} set:html={t.text} /></li>)}</ol>
+            </details>
+          )}
 
-            {/* Every article routes onward into treatment rather than ending. */}
-            <aside class="not-prose bg-cream rounded-xl border border-cream-soft border-t-4 border-t-gold p-7 mt-12">
-              <p class="font-display text-navy text-[22px] leading-[29px] mb-3">Talk to someone about this</p>
-              <p class="font-body text-charcoal text-[16px] leading-[26px] mb-5">
-                Our admissions line is answered at any hour, including holidays. Nothing is decided on that first call.
-              </p>
-              <div class="flex flex-wrap gap-3 mb-6">
-                <a href="tel:8883625576" class="inline-flex items-center justify-center gap-2 bg-teal hover:bg-teal-dark text-white font-semibold h-14 px-7 rounded-lg transition-colors font-body">
-                  <span class="tel-number">Call (888) 362-5576</span>
-                </a>
-                <a href="/insurance/verify-your-benefits/" class="inline-flex items-center justify-center border-2 border-navy text-navy hover:bg-navy hover:text-white font-semibold h-14 px-7 rounded-lg transition-colors font-body">
-                  Check my coverage
-                </a>
-              </div>
-              <ul class="space-y-2">
-                {post.links.map(([href, label]: [string, string]) => (
-                  <li>
-                    <a href={href} class="font-body text-teal font-semibold text-[16px] hover:opacity-70 transition-opacity">{label} &rarr;</a>
-                  </li>
-                ))}
-              </ul>
-            </aside>
+          <BlogListen minutes={post.readMinutes} />
 
-            <div class="not-prose mt-10 pt-8 border-t border-cream-soft">
-              <ShareBar url={url} title={post.title} />
+          {takeaways.length > 0 && (
+            <div class="bvp-take">
+              <p class="bvp-box-title">Key takeaways</p>
+              <ul>{takeaways.map((t) => <li set:html={t} />)}</ul>
             </div>
+          )}
+
+          <div class="prose-bv">
+            {intro.map(({ b, id }) => <BlogBlock b={b} id={id} />)}
+            {n === 0 && <><BlogQuiz /><BlogLived slug={post.slug} /><BlogPrograms first={firstProgram} /><BlogCovered /></>}
+            {sections.map((sec, i) => (
+              <>
+                {sec.map(({ b, id }) => <BlogBlock b={b} id={id} />)}
+                {after(i + 1).map((k) => k === 0 ? <BlogQuiz /> : k === 1 ? <><BlogLived slug={post.slug} /><BlogPrograms first={firstProgram} /></> : <BlogCovered />)}
+              </>
+            ))}
           </div>
 
-          <div class="order-first lg:order-last">
-            <ArticleToc headings={headings} />
+          {/* Every article routes onward into treatment rather than ending. */}
+          <aside class="bvp-closing">
+            <p class="bvp-closing-title">Talk to someone about this</p>
+            <p class="bvp-closing-lede">Our admissions line is answered at any hour, including holidays. Nothing is decided on that first call.</p>
+            {extra.ready.length > 0 && (
+              <div class="bvp-ready">
+                <p class="bvp-ready-title">Getting ready for the call</p>
+                <p class="bvp-ready-lede">Having these answers ready helps our team recommend the right level of care faster:</p>
+                <ul>{extra.ready.map((r) => <li>{r}</li>)}</ul>
+              </div>
+            )}
+            <div class="flex flex-wrap gap-3 mb-6">
+              <a href="tel:8883625576" class="inline-flex items-center justify-center gap-2 bg-teal hover:bg-teal-dark text-white font-semibold h-14 px-7 rounded-lg transition-colors font-body">
+                <span class="tel-number">Call (888) 362-5576</span>
+              </a>
+              <a href="/insurance/verify-your-benefits/" class="inline-flex items-center justify-center border-2 border-navy text-navy hover:bg-navy hover:text-white font-semibold h-14 px-7 rounded-lg transition-colors font-body">
+                Check my coverage
+              </a>
+            </div>
+            <ul class="space-y-2">
+              {post.links.map(([href, label]: [string, string]) => (
+                <li><a href={href} class="font-body text-teal font-semibold text-[16px] hover:opacity-70 transition-opacity">{label} &rarr;</a></li>
+              ))}
+            </ul>
+          </aside>
+
+          {extra.faqs.length > 0 && (
+            <section class="bvp-faq" aria-labelledby="faq">
+              <h2 id="faq">Frequently asked questions</h2>
+              {extra.faqs.map((f) => (
+                <details class="bvp-faq-item">
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </section>
+          )}
+
+          {sources.length > 0 && (
+            <section class="bvp-sources" id="sources" aria-labelledby="sources-title">
+              <h2 id="sources-title" class="bvp-box-title">Sources</h2>
+              <ol>{sources.map((x: any, i: number) => <li id={`src-${i + 1}`} set:html={x.html} />)}</ol>
+            </section>
+          )}
+
+          <div class="bvp-share"><ShareBar url={url} title={post.title} /></div>
+
+          <div class="bvp-notes">
+            <p>This article is for general education and does not replace an individual medical or clinical evaluation. Everyone’s situation is different; a conversation with our admissions team is the fastest way to know what applies to you.</p>
+            <p>If you or someone you care about is in immediate danger, call 911. For a mental health crisis, call or text 988.</p>
           </div>
         </div>
       </div>
@@ -194,10 +281,29 @@ const schema = {
   </article>
 
   <RelatedPosts slug={post.slug} category={post.category} />
-  <VerifySection heading="Does your insurance cover treatment at Buena Vista?" bg="bg-white" />
   <FinalCTA />
   </main>
   <SiteFooter />
 
   <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbs)} is:inline />
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />}
 </Layout>
+
+<script>
+  // Contents: mark the section being read.
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+  if (toc) {
+    const links = new Map([...toc.querySelectorAll<HTMLAnchorElement>('a')].map((l) => [l.hash.slice(1), l]));
+    const heads = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const mark = () => {
+      let cur = heads[0];
+      for (const h of heads) if (h.getBoundingClientRect().top < 160) cur = h;
+      links.forEach((l, id) => { const on = id === cur?.id; l.classList.toggle('is-active', on); on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); });
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+  // Phones: close the contents accordion after choosing a section.
+  document.querySelectorAll<HTMLAnchorElement>('.bvp-toc-m a').forEach((l) => l.addEventListener('click', () => l.closest('details')?.removeAttribute('open')));
+</script>

@@ -1,0 +1,116 @@
+---
+/* Next-step quiz (Recovery Reach format, mid-post next-step CTA). Three
+   questions: what someone is dealing with, the care they think they need, and
+   their insurance. It then suggests a Buena Vista level of care and shows what
+   happens with their plan.
+
+   Runs only in the browser. Answers are never stored or sent anywhere, and no
+   analytics event carries them: on this site an answer is health information.
+
+   Insurance wording is positive only. It lists the plans shown in
+   VerifySection.astro and never says in or out of network. Plans we don't
+   accept are not named. */
+const Q = [
+  { k: 'sub', q: 'What are you dealing with?', o: [['alcohol', 'Alcohol'], ['opioids', 'Opioids or fentanyl'], ['stimulants', 'Meth, cocaine or other stimulants'], ['benzos', 'Benzos or prescription pills'], ['mental', 'Substance use and mental health'], ['other', 'Something else or more than one']] },
+  { k: 'care', q: 'What kind of care are you looking for?', o: [['unsure', 'I’m not sure yet'], ['detox', 'Medical detox'], ['residential', 'Inpatient residential treatment'], ['php', 'PHP or IOP'], ['outpatient', 'Outpatient treatment'], ['aftercare', 'Planning what comes next']] },
+  { k: 'ins', q: 'What insurance do you have?', o: [['AHCCCS', 'AHCCCS or an AHCCCS plan'], ['Banner University Family Care', 'Banner University Family Care'], ['Aetna', 'Aetna'], ['Blue Cross Blue Shield', 'Blue Cross Blue Shield'], ['Cigna', 'Cigna'], ['other', 'Another plan, or I’m not sure']] },
+] as const;
+---
+<aside class="bq not-prose" data-bq aria-labelledby="bq-title">
+  <div class="bq-head">
+    <p id="bq-title" class="bq-title">Find your next step</p>
+    <p class="bq-lede">Answer three questions and we’ll point you to the kind of care that fits. Your answers stay on this page.</p>
+  </div>
+  {Q.map((s, i) => (
+    <fieldset class="bq-step" data-step={i} hidden={i > 0}>
+      <legend><span class="bq-n">Question {i + 1} of 3</span>{s.q}</legend>
+      <div class="bq-opts">
+        {s.o.map(([v, l]) => (
+          <label class="bq-opt"><input type="radio" name={`bq-${s.k}`} value={v} data-k={s.k} /><span>{l}</span></label>
+        ))}
+      </div>
+      {i > 0 && <button type="button" class="bq-back" data-back>&larr; Back</button>}
+    </fieldset>
+  ))}
+  <div class="bq-result" data-result hidden aria-live="polite">
+    <p class="bq-title">Your next step</p>
+    <a class="bq-prog" data-prog href="/medical-detox/"><strong data-prog-name></strong><span data-prog-body></span></a>
+    <p class="bq-ins" data-ins></p>
+    <div class="bq-ctas">
+      <a href="/insurance/verify-your-benefits/" class="bq-btn">Check my coverage</a>
+      <a href="tel:8883625576" class="bq-btn is-ghost"><span class="tel-number">Call (888) 362-5576</span></a>
+    </div>
+    <button type="button" class="bq-back" data-restart>Start over</button>
+  </div>
+</aside>
+
+<script>
+  const PROG: Record<string, [string, string, string]> = {
+    detox: ['Medical detox', '/medical-detox/', 'Medically supervised withdrawal with nursing on site around the clock and medication to keep you comfortable.'],
+    residential: ['Inpatient residential treatment', '/residential-treatment/', 'Group therapy twice a day, a weekly individual session and a case manager planning your next step from day one.'],
+    php: ['PHP and IOP', '/programs/partial-hospitalization-php/', 'A full clinical day in PHP or part of the day in IOP, in the same building with the same team.'],
+    outpatient: ['Outpatient treatment', '/programs/outpatient-program/', 'Therapy, groups and clinical support while you return to work, home and family.'],
+    aftercare: ['Planning what comes next', '/programs/aftercare/', 'A step-down plan built before you leave, with help finding sober living where you need it.'],
+  };
+  document.querySelectorAll<HTMLElement>('[data-bq]').forEach((root) => {
+    const steps = [...root.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+    const result = root.querySelector<HTMLElement>('[data-result]')!;
+    const ans: Record<string, string> = {};
+    let at = 0;
+    const show = (i: number) => { steps.forEach((s, j) => (s.hidden = j !== i)); result.hidden = i < steps.length; };
+    root.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((inp) => inp.addEventListener('change', () => {
+      ans[inp.dataset.k!] = inp.value;
+      at = Math.min(at + 1, steps.length);
+      if (at === steps.length) render();
+      show(at);
+      (at < steps.length ? steps[at].querySelector('input') : result.querySelector('a'))?.focus({ preventScroll: true });
+    }));
+    root.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => { at = Math.max(0, at - 1); show(at); }));
+    root.querySelector('[data-restart]')!.addEventListener('click', () => {
+      at = 0; root.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false)); show(0);
+    });
+    function render() {
+      let key = ans.care;
+      if (key === 'unsure') key = ['alcohol', 'opioids', 'benzos'].includes(ans.sub) ? 'detox' : 'residential';
+      const [name, href, body] = PROG[key];
+      const a = root.querySelector<HTMLAnchorElement>('[data-prog]')!;
+      a.href = href;
+      root.querySelector('[data-prog-name]')!.textContent = name;
+      root.querySelector('[data-prog-body]')!.textContent = body;
+      const ins = ans.ins;
+      root.querySelector('[data-ins]')!.textContent = ins && ins !== 'other'
+        ? `We accept most major insurance companies, and ${ins} is one of the plans we work with. Admissions checks your benefits for free while you are on the phone, so you know any cost before you commit.`
+        : 'We accept most major insurance companies. Admissions checks your plan for free while you are on the phone, so you know any cost before you commit.';
+    }
+  });
+</script>
+
+<style>
+  .bq { margin: 2.75rem 0; background: var(--color-navy); color: #fff; border-radius: 16px; padding: clamp(22px, 3.2vw, 34px); display: flex; flex-direction: column; gap: 20px; }
+  .bq-head { display: flex; flex-direction: column; gap: 8px; }
+  .bq-title { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 28px); line-height: 1.2; color: #fff; }
+  .bq-lede { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: #D9E2EE; }
+  .bq-step { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .bq-step[hidden], .bq-result[hidden] { display: none; }
+  .bq-step legend { padding: 0; margin-bottom: 12px; font-family: var(--font-display); font-size: 21px; line-height: 1.3; color: #fff; display: flex; flex-direction: column; gap: 4px; }
+  .bq-n { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: #E3CFA6; }
+  .bq-opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  @media (min-width: 560px) { .bq-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .bq-opt { position: relative; cursor: pointer; }
+  .bq-opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .bq-opt span { display: flex; align-items: center; min-height: 50px; padding: 10px 16px; border-radius: 10px; background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .24); font-family: var(--font-body); font-size: 16px; font-weight: 600; line-height: 1.3; color: #fff; transition: background .15s ease, border-color .15s ease; }
+  .bq-opt:hover span { border-color: var(--color-gold); }
+  .bq-opt input:focus-visible + span { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+  .bq-opt input:checked + span { background: #fff; color: var(--color-navy); border-color: #fff; }
+  .bq-back { align-self: flex-start; background: none; border: 0; padding: 4px 0; font-family: var(--font-body); font-size: 15px; font-weight: 600; color: #D9E2EE; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .bq-result { display: flex; flex-direction: column; gap: 14px; }
+  .bq-prog { display: flex; flex-direction: column; gap: 4px; background: var(--color-cream); border-radius: 12px; padding: 16px 18px; text-decoration: none !important; }
+  .bq-prog strong { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--color-navy) !important; }
+  .bq-prog span { font-family: var(--font-body); font-size: 16px; line-height: 1.5; color: var(--color-charcoal); }
+  .bq-ins { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: #fff; }
+  .bq-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .bq-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 8px; background: var(--color-teal); color: #fff !important; font-family: var(--font-body); font-size: 16px; font-weight: 700; text-decoration: none !important; }
+  .bq-btn:hover { background: var(--color-teal-dark); }
+  .bq-btn.is-ghost { background: transparent; border: 1.5px solid rgba(255, 255, 255, .6); }
+  .bq-btn.is-ghost:hover { background: rgba(255, 255, 255, .1); }
+</style>
