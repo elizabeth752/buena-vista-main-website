@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" role="img" aria-labelledby="mdw-title mdw-desc">
   <title id="mdw-title">How long meth is detectable, by test type</title>
-  <desc id="mdw-desc">Three detection windows: urine testing detects meth for 3 to 10 days after last use, blood testing for 1 to 3 days, and hair testing for up to 90 days.</desc>
+  <desc id="mdw-desc">Three detection windows: urine testing detects meth for 2 to 10 days after last use, blood testing for 1 to 3 days, and hair testing for up to 90 days.</desc>
 
   <rect x="1" y="1" width="718" height="278" rx="14" fill="#FAF7F2" stroke="#EFE7DA" stroke-width="1"/>
   <rect x="1" y="1" width="718" height="5" rx="2.5" fill="#B9975B"/>
@@ -17,7 +17,7 @@
     <path d="M-7,-9 L-7,2 C-7,8 -2,11 0,11 C2,11 7,8 7,2 L7,-9 Z" fill="none" stroke="#002B5C" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M-9,-9 L9,-9" fill="none" stroke="#002B5C" stroke-width="1.6" stroke-linecap="round"/>
   </g>
-  <text x="150" y="166" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="600" fill="#002B5C" text-anchor="middle">3&ndash;10 days</text>
+  <text x="150" y="166" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="600" fill="#002B5C" text-anchor="middle">2&ndash;10 days</text>
   <text x="150" y="192" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#2B2B2B" text-anchor="middle">
     <tspan x="150" dy="0">urine test</tspan>
     <tspan x="150" dy="16">the most common type</tspan>

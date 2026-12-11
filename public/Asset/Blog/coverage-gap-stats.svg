@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" role="img" aria-labelledby="cg-title cg-desc">
   <title id="cg-title">The coverage gap in addiction treatment</title>
-  <desc id="cg-desc">Four statistics: rehab averages over $13,000 in the US; nearly 10% of adults under 65 are uninsured; 1 in 4 people using insurance struggled to find an in-network therapist; only 6.3% of people with a substance use disorder receive treatment.</desc>
+  <desc id="cg-desc">Four statistics: rehab averages over $13,000 in the US; nearly 10% of adults under 65 are uninsured; 1 in 4 people using insurance struggled to find a therapist who took their plan; only 6.3% of people with a substance use disorder receive treatment.</desc>
 
   <rect x="1" y="1" width="718" height="278" rx="14" fill="#FAF7F2" stroke="#EFE7DA" stroke-width="1"/>
   <rect x="1" y="1" width="718" height="5" rx="2.5" fill="#B9975B"/>
@@ -44,8 +44,8 @@
   </g>
   <text x="430" y="168" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="#002B5C" text-anchor="middle">1 in 4</text>
   <text x="430" y="192" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#2B2B2B" text-anchor="middle">
-    <tspan x="430" dy="0">couldn't find an</tspan>
-    <tspan x="430" dy="16">in-network therapist</tspan>
+    <tspan x="430" dy="0">couldn't find a therapist</tspan>
+    <tspan x="430" dy="16">who took their plan</tspan>
   </text>
 
   <!-- Column 4: treatment access, bar chart -->
