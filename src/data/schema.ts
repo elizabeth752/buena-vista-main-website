@@ -26,7 +26,7 @@ export const organization = {
     '@type': 'ImageObject',
     url: `${SITE}/Asset/stock%20photo/Logo%20Buena%20Vista.svg`,
   },
-  image: `${SITE}/og-default.jpg`,
+  image: `${SITE}/og-logo-card.jpg`,
   telephone: '+1-888-362-5576',
   /* medicalSpecialty is an ENUMERATION, not free text. "Addiction Medicine" is
      not a member, which is what the schema validator rejects. Psychiatric is

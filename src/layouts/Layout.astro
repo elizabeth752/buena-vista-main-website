@@ -26,7 +26,11 @@ const {
    without a query string on purpose: every ?utm_ variant must fold into one
    canonical URL or the migration splits its own equity. */
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImageUrl = new URL(ogImage, Astro.site).href;
+/* Share image: the logo card on every page (elev8 rule), so a pasted link
+   always shows the Buena Vista logo. The ogImage prop is kept for callers but
+   no longer used for og:image. */
+void ogImage;
+const ogImageUrl = new URL('/og-logo-card.jpg', Astro.site).href;
 
 /* Organisation on every page under one @id, plus the breadcrumb trail. Pages
    add their own MedicalWebPage / FAQPage / BlogPosting nodes on top. */
@@ -133,7 +137,7 @@ const siteSchema = {
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content="Buena Vista Health & Recovery Centers logo" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
