@@ -275,8 +275,12 @@ main:focus { outline: none; }
    Left out on purpose: dark or photo-background sections, the reviews carousel,
    the admissions steps and the final CTA. Skipping those makes automated
    accessibility checkers report false contrast failures, because they cannot
-   sample the colour behind skipped text. */
-main > :nth-child(n+3):not([style*="background-image"], [class*="bg-navy"], [class*="bg-teal"], [class*="bg-charcoal"], #reviews, #admissions, .fc) {
+   sample the colour behind skipped text.
+   Also left out (2026-12-11), for the same reason: light sections that hold a
+   form or a dark card. Skipped, the consent checkboxes and links read as sitting
+   on the footer and white text in a navy card read as sitting on cream, which
+   PageSpeed reported as low contrast and overlapping tap targets. */
+main > :nth-child(n+3):not([style*="background-image"], [class*="bg-navy"], [class*="bg-teal"], [class*="bg-charcoal"], #reviews, #admissions, .fc, :has(form, .bg-navy, .bg-navy-deep, .bg-navy-mid, .bg-charcoal, .bg-teal-dark)) {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }

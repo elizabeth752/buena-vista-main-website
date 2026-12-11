@@ -8,13 +8,13 @@ const visibleFooter = footerColumns
 const visibleLegal = legalLinks.filter(l => !HIDE_UNBUILT || l.built);
 
 /* Third-party listings anyone can open and check. These are the citations
-   behind the badge strip, plus the Chamber membership, which has no logo. */
+   behind the badge strip. The Chandler Chamber listing was removed on
+   2026-12-11: its member page returns 404, which Semrush flagged on every page. */
 const verificationLinks = [
   { label: 'The Joint Commission', href: 'https://www.jointcommission.org/en-us/accreditation/behavioral-health-care-and-human-services/provider-locator/605564/646853' },
   { label: 'LegitScript certification', href: 'https://www.legitscript.com/websites/?checker_keywords=buenavistarecovery.com' },
   { label: 'Psychology Today', href: 'https://www.psychologytoday.com/us/treatment-rehab/buena-vista-health-and-recovery-centers-chandler-az/906339' },
   { label: 'Recovery.com', href: 'https://recovery.com/buena-vista-recovery-chandler-arizona/' },
-  { label: 'Chandler Chamber of Commerce', href: 'https://business.chandlerchamber.com/list/member/buena-vista-health-and-recovery-28591' },
 ];
 
 
