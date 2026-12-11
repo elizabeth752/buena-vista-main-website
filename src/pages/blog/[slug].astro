@@ -111,28 +111,14 @@ const schema = {
   author: { '@type': 'Person', name: name(person), jobTitle: person.title, url: `https://buenavistarecovery.com/about/team/${person.slug}/` },
   reviewedBy: { '@type': 'Person', name: name(reviewer), jobTitle: reviewer.title, url: `https://buenavistarecovery.com/about/team/${reviewer.slug}/` },
   ...(sources.length ? { citation: sources.map((x: any) => x.url).filter(Boolean) } : {}),
-  publisher: {
-    '@type': 'MedicalOrganization',
-    name: 'Buena Vista Health & Recovery Centers',
-    telephone: '+1-888-362-5576',
-    address: {
-      '@type': 'PostalAddress', streetAddress: '3033 S Arizona Ave',
-      addressLocality: 'Chandler', addressRegion: 'AZ', postalCode: '85286', addressCountry: 'US',
-    },
-  },
+  /* Points at the sitewide organisation node (Layout.astro) instead of a second,
+     thinner copy, which Google read as a second LocalBusiness (2026-12-11). */
+  publisher: { '@id': 'https://buenavistarecovery.com/#organization' },
 };
 const faqSchema = extra.faqs.length ? {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: extra.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 } : null;
-const crumbs = {
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://buenavistarecovery.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://buenavistarecovery.com/blog/' },
-    { '@type': 'ListItem', position: 3, name: post.title, item: url },
-  ],
-};
 ---
 <Layout title={`${post.metaTitle ?? post.title} | Buena Vista`} description={post.description} ogType="article" ogImage={post.ogImage}>
   <TopBar />
@@ -286,7 +272,6 @@ const crumbs = {
   <SiteFooter />
 
   <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
-  <script type="application/ld+json" set:html={JSON.stringify(crumbs)} is:inline />
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />}
 </Layout>
 
