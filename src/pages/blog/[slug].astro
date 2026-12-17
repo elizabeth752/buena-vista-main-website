@@ -91,7 +91,7 @@ const after = (i: number) => [0, 1, 2].filter((k) => pos(k) === i);
 
 // The level of care that fits the post goes first in the programs row.
 const s = post.slug;
-const firstProgram = /detox|withdraw|fentanyl|opioid|hydrocodone|tramadol|xanax|suboxone|meth|poisoning|stimulants/.test(s) ? 'detox'
+const firstProgram = /detox|withdraw|fentanyl|opioid|hydrocodone|tramadol|xanax|suboxone|meth|poisoning|stimulants|percocet/.test(s) ? 'detox'
   : /relapse|dry-drunk|relationship|mocktail|redemption/.test(s) ? 'aftercare'
   : 'residential';
 
