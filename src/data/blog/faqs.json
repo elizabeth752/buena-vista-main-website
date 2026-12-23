@@ -702,5 +702,49 @@
       "The facility's packing list and phone policy",
       "How you plan to pay for treatment"
     ]
+  },
+  "how-to-stage-an-intervention-for-someone-you-love": {
+    "faqs": [
+      {
+        "q": "Is an intervention a confrontation?",
+        "a": "No. An intervention is a calm, structured invitation to get help, not a confrontation. It isn't a moment to score points, shame someone, or bring up unrelated past events. Instead, it's an opportunity to share facts about how the addiction has affected people, express concern, and communicate why treatment is necessary."
+      },
+      {
+        "q": "Do interventions actually work?",
+        "a": "They can. One study found that 83% of people began treatment after a family intervention, most within seven days. Another found that 75% of families who intervened for a relative with alcohol use disorder succeeded in getting them into treatment, with improved family relationships as well. An intervention doesn't guarantee someone will enter treatment, but it's a meaningful step."
+      },
+      {
+        "q": "What if my loved one has a mental health condition too?",
+        "a": "If your loved one has a co-occurring mental health condition such as anxiety or depression, prioritize treatment centers that offer dual diagnosis support, so both the addiction and the mental health condition are treated together rather than separately."
+      }
+    ],
+    "ready": [
+      "Who will be part of the intervention group",
+      "The substance or substances your loved one is using, and for how long",
+      "Any co-occurring mental health conditions",
+      "How your loved one is insured, or how you plan to pay for treatment"
+    ]
+  },
+  "how-long-does-percocet-stay-in-your-system": {
+    "faqs": [
+      {
+        "q": "How long does Percocet stay in your system?",
+        "a": "Percocet is usually eliminated from the bloodstream within about 24 hours, with a half-life of roughly 1.4 to 3.5 hours per dose. It can still be detected by drug tests for longer: about 12 to 24 hours in blood, 1 to 4 days in saliva, 3 to 4 days in urine, and up to 90 days in hair."
+      },
+      {
+        "q": "Can a drug test detect Percocet after a few days?",
+        "a": "Yes. While Percocet clears the bloodstream in about 24 hours, urine tests can detect it for 3 to 4 days and saliva tests for 1 to 4 days after last use. Hair tests can show use for up to 90 days, though they aren't used to determine recent use."
+      },
+      {
+        "q": "Is Percocet withdrawal dangerous?",
+        "a": "Withdrawal from Percocet is usually uncomfortable rather than medically dangerous on its own, but it should still happen under medical supervision to manage symptoms safely and reduce the risk of relapse. Medical detox can provide FDA-approved medications to ease cravings and withdrawal symptoms when clinically needed."
+      }
+    ],
+    "ready": [
+      "How much Percocet you take and how often",
+      "Whether it was prescribed to you or obtained another way",
+      "Any other substances you're using, including alcohol",
+      "Any current medical conditions, such as liver or kidney issues"
+    ]
   }
 }
